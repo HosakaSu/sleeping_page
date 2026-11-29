@@ -1,0 +1,21 @@
+# Sleeping Page 配置文件
+# 修改此文件即可完成个性化设置，无需改动源代码。
+
+# ── 外观与个人信息 ───────────────────────────────────────────────────────────
+athlete: 'HosakaSu'
+title: 'HosakaSu Sleeping'
+avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTtc69JxHNcmN1ETpMUX4dozAgAN6iPjWalQ&usqp=CAU'
+locale: zh
+theme: dark
+theme_preset: dashboard
+use_demo_when_empty: true
+
+# ── 睡眠目标 ─────────────────────────────────────────────────────────────────
+goals:
+  daily_hours: 8.0
+  target_score: 80
+  target_bedtime: '23:30'
+  target_wake_time: '07:30'
+  weekly_hours: 56
+  monthly_hours: 240
+  yearly_hours: 2920

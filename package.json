@@ -1,0 +1,48 @@
+{
+  "name": "sleeping_page",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@8.9.0+sha256.8f5264ad1d100da11a6add6bb8a94c6f1e913f9e9261b2a551fabefad2ec0fec",
+  "scripts": {
+    "data:clean": "rm -f sleep_page/data.db SLEEP_OUT/*.json",
+    "data:download:garmin": "python3 sleep_page/garmin_sleep_sync.py",
+    "data:analysis": "python3 sleep_page/gen_sleep_svg.py --from-db --type github --output assets/github.svg",
+    "build": "tsc --noEmit && vite build",
+    "develop": "vite dev",
+    "dev": "vite dev",
+    "preview": "vite preview",
+    "lint": "eslint src --fix",
+    "check": "prettier --check \"src/**/*.{css,json,ts,tsx}\" \"*.{json,ts}\" \"eslint.config.mjs\"",
+    "format": "prettier --write \"src/**/*.{css,json,ts,tsx}\" \"*.{json,ts}\" \"eslint.config.mjs\"",
+    "ci": "pnpm run check && pnpm run lint && pnpm run build"
+  },
+  "dependencies": {
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "recharts": "^3.8.1",
+    "html-to-image": "^1.11.13",
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.10",
+    "vite-plugin-svgr": "^5.2.0",
+    "@svgr/plugin-svgo": "^8.1.0"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.7.0",
+    "@eslint/js": "^10.0.1",
+    "@modyfi/vite-plugin-yaml": "^1.1.1",
+    "@tailwindcss/vite": "^4.2.4",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.59.1",
+    "@typescript-eslint/parser": "^8.59.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.3",
+    "prettier-plugin-tailwindcss": "^0.8.0",
+    "tailwindcss": "^4.2.4",
+    "typescript": "^6.0.3"
+  }
+}

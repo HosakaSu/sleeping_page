@@ -1,0 +1,10 @@
+{
+  "framework": "vite",
+  "installCommand": "COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --frozen-lockfile",
+  "buildCommand": "COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/stages", "destination": "/index.html" },
+    { "source": "/summary", "destination": "/index.html" }
+  ]
+}

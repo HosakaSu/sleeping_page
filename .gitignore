@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+/dist
+/build
+.DS_Store
+.env
+GARMIN_SECRET.txt
+sleep_page/data.db*
+SLEEP_OUT/*
+!SLEEP_OUT/.gitkeep
+assets/.tmp*

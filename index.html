@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sleeping Page</title>
+    <link rel="icon" href="%BASE_URL%favicon.svg" />
+    <script>
+      try {
+        const redirect = sessionStorage.getItem('redirect');
+        if (redirect) {
+          sessionStorage.removeItem('redirect');
+          const url = new URL(redirect, location.origin);
+          if (
+            url.origin === location.origin &&
+            url.pathname.startsWith('%BASE_URL%')
+          )
+            history.replaceState(null, '', url);
+        }
+        document.documentElement.dataset.theme =
+          localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      } catch {}
+    </script>
+    <style>
+      html {
+        background: #11131c;
+        color-scheme: dark;
+      }
+      html[data-theme='light'] {
+        background: #f4f6fb;
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

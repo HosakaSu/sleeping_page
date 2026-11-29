@@ -1,0 +1,55 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A reusable run must include the data commit pushed by its caller.
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: corepack enable pnpm
+      - id: store
+        run: echo "path=$(COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-pnpm-
+      - run: COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --frozen-lockfile
+      - name: Build project site
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: COREPACK_ENABLE_DOWNLOAD_PROMPT=0 PATH_PREFIX="/$REPO_NAME" pnpm build
+      - name: Add static route entry points
+        run: |
+          mkdir -p dist/summary dist/stages
+          cp dist/index.html dist/summary/index.html
+          cp dist/index.html dist/stages/index.html
+          cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,49 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  python_lint_and_test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - name: Smoke test offline import and poster generation
+        run: |
+          python sleep_page/json_sync.py
+          python sleep_page/gen_sleep_svg.py --from-db --type github --output assets/github.svg
+      - run: black --check .
+      - run: ruff check .
+
+  node_lint_and_test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --frozen-lockfile
+      - run: COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm run check
+      - run: COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm run lint
+      - run: node --test tests/frontend.mjs
+      - run: COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm run build
