@@ -33475,5 +33475,170 @@
       "light_percentage": 46,
       "deep_percentage": 32
     }
+  },
+  {
+    "date": "2026-12-08",
+    "sleep_id": 1796660339000,
+    "total_sleep_seconds": 25260,
+    "start_time_gmt": "2026-12-07T16:18:59Z",
+    "stages": [
+      [
+        0,
+        8,
+        1
+      ],
+      [
+        8,
+        27,
+        0
+      ],
+      [
+        35,
+        6,
+        3
+      ],
+      [
+        41,
+        9,
+        1
+      ],
+      [
+        50,
+        38,
+        0
+      ],
+      [
+        88,
+        1,
+        3
+      ],
+      [
+        89,
+        10,
+        1
+      ],
+      [
+        99,
+        20,
+        2
+      ],
+      [
+        119,
+        8,
+        1
+      ],
+      [
+        127,
+        26,
+        0
+      ],
+      [
+        153,
+        5,
+        1
+      ],
+      [
+        158,
+        21,
+        0
+      ],
+      [
+        179,
+        2,
+        3
+      ],
+      [
+        181,
+        9,
+        1
+      ],
+      [
+        190,
+        22,
+        2
+      ],
+      [
+        212,
+        14,
+        1
+      ],
+      [
+        226,
+        30,
+        0
+      ],
+      [
+        256,
+        12,
+        1
+      ],
+      [
+        268,
+        21,
+        0
+      ],
+      [
+        289,
+        3,
+        3
+      ],
+      [
+        292,
+        10,
+        1
+      ],
+      [
+        302,
+        30,
+        2
+      ],
+      [
+        332,
+        63,
+        1
+      ],
+      [
+        395,
+        38,
+        2
+      ]
+    ],
+    "start_time_local": "2026-12-08T00:18:59",
+    "bedtime_minutes": 18,
+    "end_time_gmt": "2026-12-07T23:31:59Z",
+    "end_time_local": "2026-12-08T07:31:59",
+    "waketime_minutes": 451,
+    "deep_seconds": 9780,
+    "light_seconds": 8880,
+    "rem_seconds": 6600,
+    "awake_seconds": 720,
+    "unmeasurable_seconds": 0,
+    "nap_seconds": 0,
+    "nap_count": 0,
+    "awake_count": 1,
+    "restless_moments_count": 29,
+    "resting_hr": 37,
+    "avg_overnight_hrv": 99.0,
+    "hrv_status": "BALANCED",
+    "body_battery_change": 59,
+    "avg_spo2": 98.0,
+    "lowest_spo2": 92,
+    "avg_respiration": 13.0,
+    "lowest_respiration": 9.0,
+    "highest_respiration": 17.0,
+    "avg_stress": 13.0,
+    "confirmation_type": "enhanced_confirmed_final",
+    "window_confirmed": true,
+    "sleep_score": 85,
+    "sleep_quality_qualifier": "GOOD",
+    "score_breakdown": {
+      "total_duration": null,
+      "stress": null,
+      "awake_count": null,
+      "rem_percentage": 26,
+      "restlessness": null,
+      "light_percentage": 35,
+      "deep_percentage": 39
+    }
   }
 ]
